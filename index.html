@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>فوتبالتی</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="background-glow"></div>
+
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge">⚽</div>
+        <div>
+          <h1>فوتبالتی</h1>
+          <p>کلکسیون، پنالتی، گردونه شانس و لیگ سطح</p>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat-card">
+          <span class="label">سکه</span>
+          <span id="coins">500</span>
+        </div>
+        <div class="stat-card">
+          <span class="label">سطح</span>
+          <span id="level">1</span>
+        </div>
+        <div class="stat-card xp-card">
+          <span class="label">XP</span>
+          <div class="xp-wrap">
+            <div class="xp-bar">
+              <div id="xpFill" class="xp-fill"></div>
+            </div>
+            <span id="xpText">0 / 100</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="grid">
+      <section class="panel hero-panel">
+        <div class="panel-title">
+          <h2>پنالتی حرفه‌ای</h2>
+          <span class="chip">دستی</span>
+        </div>
+
+        <div class="player-selector">
+          <div class="selector-head">
+            <h3>بازیکن شوت‌زن</h3>
+            <span id="selectedPlayerName" class="selected-name">هیچ‌کس انتخاب نشده</span>
+          </div>
+          <div id="selectedPlayerCard" class="selected-player-card">
+            <div class="avatar">?</div>
+            <div>
+              <div class="player-name">بازیکن انتخابی</div>
+              <div class="player-rarity">-</div>
+            </div>
+          </div>
+          <p class="hint">از کلکسیون پایین یک بازیکن انتخاب کن.</p>
+        </div>
+
+        <div class="pitch">
+          <div class="field-lines"></div>
+          <div id="goalkeeper" class="goalkeeper">🧤</div>
+          <div id="ball" class="ball">⚽</div>
+          <div id="shotTrail" class="shot-trail"></div>
+        </div>
+
+        <div class="penalty-controls">
+          <button class="btn primary" onclick="startPenalty()">شوت پنالتی</button>
+          <button class="btn ghost" onclick="resetPenalty()">ریست توپ</button>
+        </div>
+
+        <div id="penaltyResult" class="result-box">یک بازیکن انتخاب کن و شوت بزن!</div>
+      </section>
+
+      <section class="panel shop-panel">
+        <div class="panel-title">
+          <h2>پک‌ها</h2>
+          <span class="chip">انیمیشن + صدا</span>
+        </div>
+
+        <div class="pack-grid">
+          <button class="pack-card normal" onclick="openPack('normal')">
+            <div class="pack-emoji">📦</div>
+            <h3>پک معمولی</h3>
+            <p>50 سکه</p>
+          </button>
+
+          <button class="pack-card gold" onclick="openPack('gold')">
+            <div class="pack-emoji">🏆</div>
+            <h3>پک طلایی</h3>
+            <p>150 سکه</p>
+          </button>
+
+          <button class="pack-card signed" onclick="openPack('signed')">
+            <div class="pack-emoji">✨</div>
+            <h3>پک امضا</h3>
+            <p>500 سکه</p>
+          </button>
+        </div>
+
+        <div id="packAnimation" class="pack-animation hidden">
+          <div class="pack-box">🎁</div>
+          <div class="pack-sparks"></div>
+          <div class="pack-text">در حال باز شدن...</div>
+        </div>
+
+        <div id="packResult" class="result-box">پکی باز نشده.</div>
+      </section>
+
+      <section class="panel wheel-panel">
+        <div class="panel-title">
+          <h2>گردونه شانس</h2>
+          <span class="chip">جایزه سکه</span>
+        </div>
+
+        <div class="wheel-wrap">
+          <div class="wheel-pointer"></div>
+          <div id="wheel" class="wheel">
+            <div class="wheel-center">بچرخ</div>
+            <div class="slice s1">0</div>
+            <div class="slice s2">50</div>
+            <div class="slice s3">100</div>
+            <div class="slice s4">200</div>
+          </div>
+        </div>
+
+        <button class="btn secondary full" onclick="spinWheel()">چرخاندن گردونه</button>
+        <div id="wheelResult" class="result-box">نتیجه گردونه اینجا نمایش داده می‌شود.</div>
+      </section>
+    </main>
+
+    <section class="panel collection-panel">
+      <div class="panel-title">
+        <h2>کلکسیون بازیکنان</h2>
+        <span class="chip">انتخاب برای پنالتی</span>
+      </div>
+      <div id="inventory" class="inventory"></div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
